@@ -29,6 +29,11 @@ const MIME = {
 
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
+  // Keep relative module imports under /game/ and preserve ?shot= and ?seed=.
+  if (url.pathname === '/' || url.pathname === '/game') {
+    response.writeHead(302, { location: '/game/' + url.search }).end();
+    return;
+  }
   let pathname = url.pathname;
   try {
     pathname = decodeURIComponent(pathname);

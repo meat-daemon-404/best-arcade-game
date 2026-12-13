@@ -43,6 +43,7 @@ export function createInput(canvas, toField) {
       return;
     }
     if (event.code === 'Space' || event.code === 'Enter') {
+      if (event.code === 'Space') held.add(event.code);
       actions |= ACTION_CONFIRM;
       event.preventDefault();
       return;
